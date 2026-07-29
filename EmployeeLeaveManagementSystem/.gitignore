@@ -1,0 +1,18 @@
+
+
+# Visual Studio
+.vs/
+
+# Build folders
+bin/
+obj/
+
+# Logs
+Logs/
+
+# Test Results
+TestResults/
+
+# User files
+*.user
+*.suo

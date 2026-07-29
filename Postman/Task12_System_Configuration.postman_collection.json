@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "Employee Leave Management System - System Configuration & Feature Toggles",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost:55674" },
+    { "key": "version", "value": "v2" },
+    { "key": "adminToken", "value": "" },
+    { "key": "configurationId", "value": "1" },
+    { "key": "rowVersion", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Get Configurations",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/api/{{version}}/system-configurations"
+      }
+    },
+    {
+      "name": "Create Configuration",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"key\": \"future.examplelimit\",\n  \"value\": \"25\",\n  \"dataType\": \"Integer\",\n  \"category\": \"Future\",\n  \"description\": \"Example future configuration\",\n  \"reason\": \"Task 12 testing\"\n}" },
+        "url": "{{baseUrl}}/api/{{version}}/system-configurations"
+      }
+    },
+    {
+      "name": "Update Configuration",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"value\": \"30\",\n  \"reason\": \"Operational update\",\n  \"rowVersion\": \"{{rowVersion}}\"\n}" },
+        "url": "{{baseUrl}}/api/{{version}}/system-configurations/{{configurationId}}"
+      }
+    },
+    {
+      "name": "Configuration History",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/api/{{version}}/system-configurations/history"
+      }
+    },
+    {
+      "name": "Get Feature Toggles",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/api/{{version}}/feature-toggles"
+      }
+    },
+    {
+      "name": "Get Document Upload Status",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/api/{{version}}/feature-toggles/documentuploads/status"
+      }
+    },
+    {
+      "name": "Update Document Upload Toggle",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"isEnabled\": false,\n  \"reason\": \"Maintenance test\",\n  \"rowVersion\": \"{{rowVersion}}\"\n}" },
+        "url": "{{baseUrl}}/api/{{version}}/feature-toggles/documentuploads"
+      }
+    }
+  ]
+}
