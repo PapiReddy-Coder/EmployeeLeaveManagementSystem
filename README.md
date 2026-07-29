@@ -264,7 +264,7 @@ Failed dispatch attempts are retried up to three times. Failures are logged with
 
 ---
 
-# Task 7 - Leave Policy Engine & Holiday Calendar Integration
+# Leave Policy Engine & Holiday Calendar Integration
 
 This version includes the Leave Policy Engine and Holiday Calendar Integration module.
 
@@ -410,9 +410,9 @@ The latest implementation adds role-based reporting dashboards, advanced filtere
 Supported report types: Leave Utilization, Employee Leave Balance, Department Performance, Monthly Attendance Summary (leave perspective), and Leave Approval Performance.
 
 ## System Configuration and Feature Toggles
-Task 12 adds database-driven global settings, Admin-only V1/V2 management APIs, feature toggles, `IMemoryCache` invalidation, dedicated change history, application audit logging, soft delete, typed validation, seeded defaults and SQL Server `rowversion` concurrency. See `Docs/Task12_SystemConfiguration_Technical_Documentation.md` and `EmployeeLeaveManagementSystem/Database/Task12_SystemConfiguration_FeatureToggles.sql`.
+Database-driven global settings, Admin-only V1/V2 management APIs, feature toggles, `IMemoryCache` invalidation, dedicated change history, application audit logging, soft delete, typed validation, seeded defaults and SQL Server `rowversion` concurrency. See `Docs/Task12_SystemConfiguration_Technical_Documentation.md` and `EmployeeLeaveManagementSystem/Database/Task12_SystemConfiguration_FeatureToggles.sql`.
 
-## Task 13 – Employee Self-Service Portal
+## Employee Self-Service Portal
 Implemented employee profile/contact management, read-only employment details, profile picture storage abstraction, self-service dashboard, password changes, notification preferences, profile settings, login history, filtered leave history, CSV/XLSX exports, JWT own-data authorization, validation, audit logging, EF migration, SQL script, tests, Swagger comments and Postman collection.
 
 See `Docs/Task13_EmployeeSelfService_Technical_Documentation.md` and `Postman/Task13_Employee_Self_Service.postman_collection.json`.
